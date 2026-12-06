@@ -181,11 +181,7 @@ pub fn does_crates_io_release_exist(
         Err(err) => return Err(err),
     };
 
-    if remote_versions.contains(&local_version.to_string()) {
-        return Ok(true);
-    }
-
-    Ok(false)
+    Ok(remote_versions.contains(&local_version.to_string()))
 }
 
 /// Publish `package` to crates.io.
